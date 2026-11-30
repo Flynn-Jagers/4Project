@@ -1,26 +1,35 @@
+import org.openstreetmap.gui.jmapviewer.Coordinate;
+import org.openstreetmap.gui.jmapviewer.JMapViewer;
+import org.openstreetmap.gui.jmapviewer.MapPolygonImpl;
+import org.openstreetmap.gui.jmapviewer.tilesources.OsmTileSource;
+
+import java.util.ArrayList;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.awt.BorderLayout;
+import java.awt.Image;
+import java.awt.Color;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.imageio.ImageIO;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.Timer;
+
 
 public class Driver {
+	private static JMapViewer map;
+	private static ArrayList<TripPoint> tripPoints;
+	private static IconMarker image;
+	private static Image raccoon;
+	private static Timer time;
 	
-	public static void main(String[] args) throws FileNotFoundException, IOException {
+	private static void main(String[] args) {
 		
-		// read the data
-		TripPoint.readFile("triplog.csv");
-		
-		// find the total distance
-		System.out.println("Total distance in km: " + TripPoint.totalDistance());
-		
-		// find the total time
-		System.out.println("Total time: " + TripPoint.totalTime() + " hours");
-		
-		ArrayList<TripPoint> trip = TripPoint.getTrip();
-		
-		// find average speed between first two points
-		System.out.print("Average speed between first two points: ");
-		System.out.println(TripPoint.avgSpeed(trip.get(0), trip.get(1)) + " km/hr");
 	}
-	
-
 }
+   
